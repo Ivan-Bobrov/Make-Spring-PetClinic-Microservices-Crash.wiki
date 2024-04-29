@@ -8,7 +8,7 @@ Was wir kaputt gemacht haben.
 
 Wie kann man das alles fixen.
 
-## Anleitung für Studierende (Lernszenario)
+## Anleitung für Studierenden (Lernszenario)
 
 1. Öffne
 2. Clicke
