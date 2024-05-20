@@ -1,6 +1,6 @@
 ## Unbounded Result Sets
 
-## Kurze Beschreibung des Antipatterns
+ Kurze Beschreibung des Antipatterns
 Das Antipattern "Unbounded Result Sets" tritt auf, wenn eine Datenbankabfrage ohne Begrenzung der Ergebnismenge durchgeführt wird. Dies kann zu erheblichen Leistungsproblemen führen, insbesondere wenn die Datenmenge groß ist.
 
 ---
