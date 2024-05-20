@@ -1,0 +1,51 @@
+# Scaling Effects
+
+Architekturen und Skalierungen, die in kleinen Umgebungen gut funktionieren, könnten langsamer werden oder sogar vollständig scheitern, wenn sie auf Produktionsgrößen übertragen werden.
+
+## Anleitung für Dozenten (Vorhanden)
+Das Antipattern wurde hinzugefügt, indem die Threadanzahlen der Services manipuliert worden sind: 
+- Der Config-Server zieht Configuration aus einem Git Repository: https://github.com/Lon3035/make-spring-petclinic-microservices-config-crash
+- Zuvor erhielten Customer, Vets und Visits Services die gleiche (default) Threadanzahl von 200.
+- Vets erhält nun einen maximalen Threadcount von 1 mit: 
+```﻿
+server: 
+  tomcat:
+    threads:
+      max: 1
+```
+
+**Zu beobachtendes Verhalten:** 
+
+Unter steigender Last sollte nun der Vets-Service schlechtere Performance zeigen als der Customer-Service, Beispiel:
+
+| Users | Mean Response Times (ms) Customers | Mean Response Times (ms) Vets |
+|-------|------------------------------------|-------------------------------|
+| 200   | 19  18  18                         | 17   17   18                  |
+| 400   | 24  22  22                         | 25   24   23                  |
+| 600   | 28  31  27                         | 66   105  85                  |
+| 800   | 300 415 326                        | 3783 3999 3448                |
+
+Achtung: 
+- Zeigen beide Services ähnlich schlechte Performance, dann ist die Userzahl so hoch, dass der Gateway oder die Hardware, nicht die Services, überlastet sind. 
+- Die Ergebnisse der Lasttests können, je nachdem wo sie ausgeführt werden, unterschiedliche Ergebnisse liefern und wegen anderer Faktoren ab und zu nicht das erwartete Verhalten zeigen (Netzwerk etc.)
+- Die Userzahlen müssen manuell gewählt werden, abhängig von der Hardware.
+- Dieser Test spricht dieselben Schnittstellen an wie Unbounded Resultset.
+
+
+## Anleitung für Dozenten (Behoben)
+
+Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last sollte nun der Vets-Service und der Customer-Service ähnliche Performance zeigen (ggf. ist der Vets-Service schneller, weil er i.d.R. weniger Daten laden muss).
+
+## Anleitung für Studierende
+
+- Startet die Applikation nach Anleitung.
+- Betrachtet die Lasttests `CustomersLoadTest` und `VetsLoadTest` und welche Schnittstellen darin unter Last gestellt werden.
+- Führt nun die Lasttests durch: 
+   - Führt die Lasttests vor dem eigentlichen Test einige Male mit geringer Userzahl durch (Aufwärmen).
+   - Führt den `CustomersLoadTest` mit unterschiedlichen Useranzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese. Ab und zu können Schwankungen entstehen. Führt also einen Test mit der gleichen Userzahl mehrfach aus. 
+   - Führt nun den `VetsLoadTest` mit den gleichen Userzahlen aus.
+   - Betrachtet die Ergebnisse für die steigenden Userzahlen. Sind Unterschiede in der Performance der unter Last gestellten Services zu erkennen? 
+- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt:
+   - VetsLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.VetsLoadTest`
+   - CustomersLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.CustomersLoadTest`
+
