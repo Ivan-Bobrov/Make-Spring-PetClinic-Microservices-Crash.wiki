@@ -44,8 +44,7 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last so
 #### Szenario: 
 - Startet die Applikation nach Anleitung.
 - Betrachtet den Lasttest `OwnerInformationLoadTest` und die Schnittstellen, die darin unter Last gestellt werden.
-- Führt nun die Lasttests durch: 
-   - Führt den Test mit einer geringen Useranzahl mehrmals aus (Aufwärmen).
-   - Führt den Lastest nun mit unterschiedlichen Userzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese. Führt die Lasttests pro Userzahl am besten mehrfach aus. 
-   - Während ein Lasttest läuft, versucht auf der Website die Owner Informationen von "Jean Coleman" zu laden.
+- Führt nun das Lasttesten durch: 
+   - Führt den Lastest mit unterschiedlichen Userzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese.
+   - Während der Lasttest läuft, versucht auf der Website die Owner Informationen von "Jean Coleman" zu laden.
    - Tipp: Jean Coleman sollte 2 Haustiere haben, die jeweils 2 Visits haben. Steigert die Userzahlen solange, bis ihr seltsames Verhalten beobachten könnt (ggf. muss der  Cache zwischendurch gelöscht werden).
