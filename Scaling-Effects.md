@@ -37,15 +37,23 @@ Achtung:
 Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last sollte nun der Vets-Service und der Customer-Service ähnliche Performance zeigen (ggf. ist der Vets-Service schneller, weil er i.d.R. weniger Daten laden muss).
 
 ## Anleitung für Studierende
+#### Lokales Start Up
+- Startet die Applikation über Maven oder mit docker compose.
+- Achtung für MAC User mit ARM-Chip: Die normalen Docker Images funktionieren nicht gut. Führt stattdessen folgendes aus: 
+  ```
+  ./mvnw clean install -P buildDocker -Dcontainer.platform="linux/arm64"
+  docker compose up
+  ```
+- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt (erst im Szenario):
+   - für VetsLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.VetsLoadTest`
+   - für CustomersLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.CustomersLoadTest`
 
+#### Szenario: 
 - Startet die Applikation nach Anleitung.
-- Betrachtet die Lasttests `CustomersLoadTest` und `VetsLoadTest` und welche Schnittstellen darin unter Last gestellt werden.
+- Betrachtet die Lasttests `CustomersLoadTest` und `VetsLoadTest` und die Schnittstellen, die darin unter Last gestellt werden.
 - Führt nun die Lasttests durch: 
-   - Führt die Lasttests vor dem eigentlichen Test einige Male mit geringer Userzahl durch (Aufwärmen).
-   - Führt den `CustomersLoadTest` mit unterschiedlichen Useranzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese. Ab und zu können Schwankungen entstehen. Führt also einen Test mit der gleichen Userzahl mehrfach aus. 
-   - Führt nun den `VetsLoadTest` mit den gleichen Userzahlen aus.
+   - Beginnt mit dem `CustomersLoadTest`:
+     - Führt den Test mit einer geringen Useranzahl mehrmals aus (Aufwärmen)
+     - Führt den Test anschließend mit unterschiedlichen Useranzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese. Führt einen Test mit der gleichen Userzahl am besten mehrfach aus, bis die mean response time sich eingependelt hat.
+   - Führt nun den `VetsLoadTest` mit den gleichen Userzahlen aus. Vergesst auch hier nicht das Aufwärmen und mehrfache Ausführen.
    - Betrachtet die Ergebnisse für die steigenden Userzahlen. Sind Unterschiede in der Performance der unter Last gestellten Services zu erkennen? 
-- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt:
-   - VetsLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.VetsLoadTest`
-   - CustomersLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.CustomersLoadTest`
-
