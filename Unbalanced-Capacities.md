@@ -38,7 +38,7 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last so
   ./mvnw clean install -P buildDocker -Dcontainer.platform="linux/arm64"
   docker compose up
   ```
-- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt (erst im Szenario):
+- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt (erst im Szenario): \
   `mvn gatling:test '-Dgatling.simulationClass=lastTesting.OwnerInformationLoadTest`
 
 #### Szenario: 
