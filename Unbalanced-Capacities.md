@@ -31,13 +31,21 @@ Achtung:
 Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last sollten alle Daten des Besitzers inkl. Visits seiner Haustiere geladen werden (auch wenn das unter Last ggf. einen Moment dauert).
 
 ## Anleitung für Studierende
+#### Lokales Start Up
+- Startet die Applikation über Maven oder mit docker compose.
+- Achtung für MAC User mit ARM-Chip: Die normalen Docker Images funktionieren nicht gut. Führt stattdessen folgendes aus: 
+  ```
+  ./mvnw clean install -P buildDocker -Dcontainer.platform="linux/arm64"
+  docker compose up
+  ```
+- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt (erst im Szenario):
+  `mvn gatling:test '-Dgatling.simulationClass=lastTesting.OwnerInformationLoadTest`
 
+#### Szenario: 
 - Startet die Applikation nach Anleitung.
 - Betrachtet den Lasttest `OwnerInformationLoadTest` und die Schnittstellen, die darin unter Last gestellt werden.
 - Führt nun die Lasttests durch: 
-   - Führt den Lasttest vor dem eigentlichen Test einige Male mit geringer Userzahl durch (Aufwärmen).
-   - Führt den Lastest mit unterschiedlichen Useranzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese. 
-   - Während der Lasttest läuft, versucht auf der Website die Owner Informationen von "Jean Coleman" zu laden. Jean Coleman sollte 2 Haustiere haben, die jeweils 2 Visits haben (ggf. muss der Cache zwischendurch gelöscht werden).
-- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt: \
-`mvn gatling:test '-Dgatling.simulationClass=lastTesting.OwnerInformationLoadTest`
-
+   - Führt den Test mit einer geringen Useranzahl mehrmals aus (Aufwärmen)
+   - Führt den Lastest nun mit unterschiedlichen Useranzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese. 
+   - Während ein Lasttest läuft, versucht auf der Website die Owner Informationen von "Jean Coleman" zu laden.
+   - Tipp: Jean Coleman sollte 2 Haustiere haben, die jeweils 2 Visits haben. Steigert die Userzahlen solange, bis ihr seltsames Verhalten beobachten könnt (ggf. muss der  Cache zwischendurch gelöscht werden).
