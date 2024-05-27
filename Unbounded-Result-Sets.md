@@ -215,4 +215,3 @@ Durch diese Änderungen werden die Ergebnisse paginiert zurückgegeben, was die 
    - Stelle sicher, dass das Frontend Paging unterstützt.
    - Teste das Wechseln zwischen Seiten mit der Schaltfläche "Next" und "Previous", um sicherzustellen, dass nur eine begrenzte Anzahl von Einträgen pro Seite angezeigt wird.
    - Achte darauf, dass die Gesamtzahl der Seiten korrekt angezeigt wird und die Navigation zwischen den Seiten reibungslos verläuft.
-```
