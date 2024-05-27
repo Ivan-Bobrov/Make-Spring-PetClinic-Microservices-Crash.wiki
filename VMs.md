@@ -1,7 +1,9 @@
 ## Pet Clinic Architecture
 ![VM Graph](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/assets/126874219/63ec440e-0004-491b-96e1-0a1e9b713109)
 
-## VM Adressen
+## VMs
+
+### Adressen
 
 Maschinenname: [scha-1-hmn.ful.informatik.haw-hamburg.de](http://scha-1-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.81 
 
@@ -9,9 +11,7 @@ Maschinenname: [scha-2-hmn.ful.informatik.haw-hamburg.de](http://scha-2-hmn.ful.
 
 Maschinenname: [scha-3-hmn.ful.informatik.haw-hamburg.de](http://scha-3-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.83
 
-
-***
-
+### Anmeldedaten
 
 **Benutzername**: otto
 
@@ -55,7 +55,7 @@ Um auf der Lokalen Maschine auf die Services und inzbesondere über den Browser 
       **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs#vm-adressen))
 
 
-***
+### Info
 
 _Die -L flag des ssh Befehls kann beliebig oft gesetzt werden, damit können mehrere Ports gleichzeigig weitergeleitet werden._
 
