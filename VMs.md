@@ -90,10 +90,11 @@ ssh -L 8080:localhost:8080 otto@141.22.10.81
 ```
 
 ### Aufbau des Tunnels zum Testing Frontend
-TODO
+
 
 ```
-TODO
+ssh -L 8082:localhost:8082 infw...@usershell.informatik.haw-hamburg.de
+ssh -L 8082:localhost:8082 otto@141.22.10.83
 ```
 
 ### Info
