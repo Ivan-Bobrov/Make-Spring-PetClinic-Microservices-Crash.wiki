@@ -18,7 +18,7 @@
   **Passwort**: ***********
 
 ## Zugrif auf die VMs
-[Usershell Einrichtung](https://userdoc.informatik.haw-hamburg.de/doku.php?id=ai-labor:usershell_login)
+Da die VMs nicht über Web erreichbar gemacht werden können, muss der Zugriff über ssh erfolgen. Dafür muss die HAW Usershell mit 2-Faktor Authentifizierung eingerichtet werden, siehe [Usershell Einrichtung](https://userdoc.informatik.haw-hamburg.de/doku.php?id=ai-labor:usershell_login)
 
 ### Basic connection zur VM
 1. Anmelden in der Usershell
@@ -33,7 +33,7 @@
 
       **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs#vm-adressen))
 
-### Aufbau eines Tunels
+### Aufbau eines Tunnels
 Um auf der Lokalen Maschine auf die Services und insbesondere über den Browser auf das Frontend zugreifen zu können, müssen über SSH Ports weitergeleitet werden. 
 
 1. SSH Tunnel von Client zu Usershell
@@ -54,6 +54,20 @@ Um auf der Lokalen Maschine auf die Services und insbesondere über den Browser 
 
       **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs#vm-adressen))
 
+### Aufbau des Tunnels zum Petclinic Frontend
+Um das Frontend der Petclinic zu tunneln, müssen die folgenden Befehle eingegeben werden, sodass das Frontend dann unter `localhost:8080` erreichbar ist. 
+
+```
+ssh -L 8080:localhost:8080 infw...@usershell.informatik.haw-hamburg.de
+ssh -L 8080:localhost:8080 otto@141.22.10.81
+```
+
+### Aufbau des Tunnels zum Testing Frontend
+TODO
+
+```
+TODO
+```
 
 ### Info
 
