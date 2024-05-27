@@ -1,5 +1,32 @@
 ## Pet Clinic Architecture
+
+Die Services werden wie folgt auf VMs aufgeteilt:
+
 ![VM Graph](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/assets/126874219/63ec440e-0004-491b-96e1-0a1e9b713109)
+
+Damit diese Aufteilung gelingt, mussten einige Konfigurationen veränddert werden (siehe Branch "vm" im [Config-Repo](https://github.com/Lon3035/make-spring-petclinic-microservices-config-crash)).
+
+Für ein Deployment auf andere VMs müssten folgende Konfigurationen erneut angepasst werden:
+- Adresse des Eureka Discovery Servers für alle Services im Config-Repo:
+```
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://141.22.10.81:8761/eureka/
+```
+- Adresse des Config Servers für alle Services in der lokalen `application.yml`:
+```
+spring:
+  config:
+    activate:
+      on-profile: vm
+    import: configserver:http://141.22.10.81:8888
+```
+- HOST-Adressen in den docker-compose files `docker-compose.vm1.yml` und `docker-compose.vm2.yml`
+```
+    environment:
+      - HOST=... #hier Ip Adresse der VM, auf der der Service läuft
+```
 
 ## VMs
 
