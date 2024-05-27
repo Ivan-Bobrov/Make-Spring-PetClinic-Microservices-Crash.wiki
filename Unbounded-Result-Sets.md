@@ -194,7 +194,7 @@ Durch diese Änderungen werden die Ergebnisse paginiert zurückgegeben, was die 
    - Öffne den Browser und gehe zu localhost:8080.
 
 4. **Click oben auf Owners -> All:**
-   - Es sollte eine Liste an Tierbesitzern angezeigt werden. Falls nicht, warte ein wenig und erfrische die Seite.
+   - Es sollte eine Liste von Tierbesitzern angezeigt werden.
 
 5. **Click auf einen beliebigen Besitzer:**
    - Wähle einen Besitzer aus der Liste.
