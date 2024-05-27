@@ -1,0 +1,65 @@
+## Pet Clinic Architecture
+![VM Graph](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/assets/126874219/63ec440e-0004-491b-96e1-0a1e9b713109)
+
+## VM Adressen
+
+Maschinenname: [scha-1-hmn.ful.informatik.haw-hamburg.de](http://scha-1-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.81 
+
+Maschinenname: [scha-2-hmn.ful.informatik.haw-hamburg.de](http://scha-2-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.82 
+
+Maschinenname: [scha-3-hmn.ful.informatik.haw-hamburg.de](http://scha-3-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.83
+
+
+***
+
+
+**Benutzername**: otto
+
+**Passwort**: ***********
+
+## Zugrif auf die VMs
+[Usershell Einrichtung](https://userdoc.informatik.haw-hamburg.de/doku.php?id=ai-labor:usershell_login)
+
+### Basic connection zur VM
+1. Anmelden in der Usershell
+
+      `ssh inf[W_KENNUNG]@usershell.informatik.haw-hamburg.de`
+
+      **W_KENNUNG**: W Kennung des Benutzers
+
+2. Anmelden auf der gewünschten WM 
+
+      `ssh otto@[IP_ADRESSE]`
+
+      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe VM Adressen)
+
+### Aufbau eines Tunels
+Um auf der Lokalen Maschine auf die Services und inzbesondere über den Browser auf das Frontend zugreifen zu können müssen über SSH Ports weitergeleitet werden. 
+
+1. SSH Tunnel von Client zu Usershell
+
+      `ssh -L [USERSHELL_SERVICE_PORT]:localhost:[LOCAL_PORT_MAPPING] infwnp794@usershell.informatik.haw-hamburg.de`
+
+      **USERSHELL_SERVICE_PORT**: Port des Service der auf der Usershell läuft.
+
+      **LOCAL_PORT_MAPPING**: Port auf der Client Maschiene, auf den der Usershell Port gemappt werden soll. Dieser kann mit localhost aufgerufen werden.
+
+2. SSH Tunnel von Usershell zu VM
+
+      `ssh -L [VM_SERVICE_PORT]:localhost:[USERSHELL_PORT_MAPPING] otto@[IP_ADRESSE]`
+
+      **VM_SERVICE_PORT**: Port des Service der auf der VM läuft.
+
+      **LOCAL_PORT_MAPPING**: Port auf der Usershell, auf den der VM Port gemappt werden soll. Dieser kann mit localhost aufgerufen werden.
+
+      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe VM Adressen)
+
+
+***
+
+_Die -L flag des ssh Befehls kann beliebig oft gesetzt werden, damit können mehrere Ports gleichzeigig weitergeleitet werden._
+
+**Wird das Terminal geschlossen in dem der Tunnel aufgebaut ist, schließt sich dieser und die Portweiterleitung wird beendet.**
+
+
+
