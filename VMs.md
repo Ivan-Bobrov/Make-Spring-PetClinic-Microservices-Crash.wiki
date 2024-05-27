@@ -5,17 +5,17 @@
 
 ### Adressen
 
-       Maschinenname: [scha-1-hmn.ful.informatik.haw-hamburg.de](http://scha-1-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.81 
+  Maschinenname: [scha-1-hmn.ful.informatik.haw-hamburg.de](http://scha-1-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.81 
 
-       Maschinenname: [scha-2-hmn.ful.informatik.haw-hamburg.de](http://scha-2-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.82 
+  Maschinenname: [scha-2-hmn.ful.informatik.haw-hamburg.de](http://scha-2-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.82 
 
-       Maschinenname: [scha-3-hmn.ful.informatik.haw-hamburg.de](http://scha-3-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.83
+  Maschinenname: [scha-3-hmn.ful.informatik.haw-hamburg.de](http://scha-3-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.83
 
 ### Anmeldedaten
 
-       **Benutzername**: otto
+  **Benutzername**: otto
 
-       **Passwort**: ***********
+  **Passwort**: ***********
 
 ## Zugrif auf die VMs
 [Usershell Einrichtung](https://userdoc.informatik.haw-hamburg.de/doku.php?id=ai-labor:usershell_login)
