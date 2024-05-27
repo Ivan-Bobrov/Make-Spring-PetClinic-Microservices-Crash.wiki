@@ -34,7 +34,7 @@
       **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs#vm-adressen))
 
 ### Aufbau eines Tunels
-Um auf der Lokalen Maschine auf die Services und inzbesondere über den Browser auf das Frontend zugreifen zu können müssen über SSH Ports weitergeleitet werden. 
+Um auf der Lokalen Maschine auf die Services und insbesondere über den Browser auf das Frontend zugreifen zu können müssen über SSH Ports weitergeleitet werden. 
 
 1. SSH Tunnel von Client zu Usershell
 
