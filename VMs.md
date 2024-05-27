@@ -31,7 +31,7 @@ Maschinenname: [scha-3-hmn.ful.informatik.haw-hamburg.de](http://scha-3-hmn.ful.
 
       `ssh otto@[IP_ADRESSE]`
 
-      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe VM Adressen)
+      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs#vm-adressen))
 
 ### Aufbau eines Tunels
 Um auf der Lokalen Maschine auf die Services und inzbesondere über den Browser auf das Frontend zugreifen zu können müssen über SSH Ports weitergeleitet werden. 
@@ -52,7 +52,7 @@ Um auf der Lokalen Maschine auf die Services und inzbesondere über den Browser 
 
       **LOCAL_PORT_MAPPING**: Port auf der Usershell, auf den der VM Port gemappt werden soll. Dieser kann mit localhost aufgerufen werden.
 
-      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe VM Adressen)
+      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs#vm-adressen))
 
 
 ***
