@@ -42,7 +42,7 @@ Um auf der Lokalen Maschine auf die Services und inzbesondere über den Browser 
 
       **USERSHELL_SERVICE_PORT**: Port des Service der auf der Usershell läuft.
 
-      **LOCAL_PORT_MAPPING**: Port auf der Client Maschiene, auf den der Usershell Port gemappt werden soll. Dieser kann mit localhost aufgerufen werden.
+      **LOCAL_PORT_MAPPING**: Port auf der Client Maschine, auf den der Usershell Port gemappt werden soll. Dieser kann mit localhost aufgerufen werden.
 
 2. SSH Tunnel von Usershell zu VM
 
