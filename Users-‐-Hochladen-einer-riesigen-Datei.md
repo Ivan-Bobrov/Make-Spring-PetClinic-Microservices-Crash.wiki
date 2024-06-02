@@ -1,14 +1,26 @@
 ## Beschreibung des Antipatterns
 
-Die Größe einer Datei für das Hochladen ist unbegrenzt und. Das Hochladen einer zu großen Datei führt zu [...]
+Die Größe einer Datei ist für das Hochladen unbegrenzt. Das Hochladen einer zu großen Datei führt dazu, dass die Service zu sehr belastet wird und nicht mehr reagieren kann.
 
 ## Anleitung für Dozenten (Vorhanden)
 
-Beschreibung dessen, was im Spring PetClinic Microservices-Projekt gemacht wurde und wie das Antipattern vorhanden war.
+### PetFile
+
+* Erstellen der Backend-Entität `PetFile`, als auch der Frontend-Componente `PetFiles`
+* Ergänzungen in den Dateien, die damit verbunden sind
+
+### Breaking Point
+
+* `petFiles.controller.js` (api-gateway service):
+  * `uploadFile()` überprüft nicht die Datei und sendet diese bedingungslos an den Server
+  * Zeilen 62-71: Ein nach 5 Sekunden erfolgsloses Hochladen einer Datei führt zu einem wiederholtem Versuch des Hochladens. Dadurch wird der Server endlos belastet
+* `PetResource.java` (customers service):
+  * `HandleFileUpload()` überprüft nicht die Datei und versucht diese bedingungslos zu verarbeiten
+* customers service wird wegen der Belastung zu langsam und funktionsunfähig
 
 ## Anleitung für Dozenten (Behoben)
 
-Beschreibung dessen, wie das Antipattern behoben wurde und die Musterlösung implementiert wurde.
+`petFiles.controller.js` (api-gateway service): die `uploadFile()` Funktion erlaubt nur noch PDF-Dateien, die bis zu 5MB groß sind.
 
 ## Anleitung für Studierende
 
@@ -25,6 +37,3 @@ Beschreibung dessen, wie das Antipattern behoben wurde und die Musterlösung imp
 7. Suche oder erstelle eine Datei, die größer als X mb groß ist
 8. Click unten rechts auf Add File und wähle die große Datei aus
 9. Beobachte das Verhalten der Webseite in DevTools und das Verhalten des Servers in Intellij
-
-
-Anleitung für Studierende, wie sie das Antipattern im Projekt identifizieren und beobachten können, ohne Hinweise auf die Art des Antipatterns.
