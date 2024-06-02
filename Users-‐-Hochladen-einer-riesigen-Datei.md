@@ -34,6 +34,6 @@ Die Größe einer Datei ist für das Hochladen unbegrenzt. Das Hochladen einer z
 4. Im Browser localhost:8080 eingeben
 5. Click oben auf Owners -> All (Es soll eine Liste an Tierbesitzern angezeigt werden. Falls nicht, warte ein wenig und erfrische die Seite)
 6. Click auf einen beliebigen Besitzer
-7. Suche oder erstelle eine Datei, die größer als X mb groß ist
+7. Suche oder erstelle eine Datei, die größer als X MB groß ist
 8. Click unten rechts auf Add File und wähle die große Datei aus
 9. Beobachte das Verhalten der Webseite in DevTools und das Verhalten des Servers in Intellij
