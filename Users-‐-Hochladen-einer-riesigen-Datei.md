@@ -8,6 +8,7 @@ Die Größe einer Datei ist für das Hochladen unbegrenzt. Das Hochladen einer z
 
 * Erstellen der Backend-Entität `PetFile`, als auch der Frontend-Componente `PetFiles`
 * Ergänzungen in den Dateien, die damit verbunden sind
+* Das ist ein neues Feature, welches dem Nutzer erlaubt, eine Datei mit Informationen für ein Haustier hochzuladen
 
 ### Breaking Point
 
