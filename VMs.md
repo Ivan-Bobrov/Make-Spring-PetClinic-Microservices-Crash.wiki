@@ -27,6 +27,13 @@ spring:
     environment:
       - HOST=... #hier Ip Adresse der VM, auf der der Service läuft
 ```
+- API-Gateway Adresse in den Lasttests:
+```
+ HttpProtocolBuilder httpProtocol = http.baseUrl("http://141.22.10.81:8080")
+        .acceptHeader("application/json")
+        .contentTypeHeader("application/json");
+``` 
+
 
 ## VMs
 
