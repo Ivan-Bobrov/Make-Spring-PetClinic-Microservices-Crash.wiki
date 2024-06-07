@@ -13,6 +13,10 @@ server:
     threads:
       max: 1
 ```
+- Im Deployment auf der VM wird darüber hinaus dem VetService über das docker-compose.vm2.yml File weniger Hardware Ressourcen zugeteilt. Dies müsste für andere Hardware ggf. angepasst werden, um das gewünschte Verhalten zu erzeugen.
+```﻿
+... TODO 
+```
 
 **Zu beobachtendes Verhalten:** 
 
@@ -34,10 +38,10 @@ Achtung:
 
 ## Anleitung für Dozenten (Behoben)
 
-Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last sollte nun der Vets-Service und der Customer-Service ähnliche Performance zeigen (ggf. ist der Vets-Service schneller, weil er i.d.R. weniger Daten laden muss).
+Die ursprüngliche Threadanzahl wird wiederhergestellt und beide Services erhalten im Deployment gleiche Hardware Ressourcen. Unter steigender Last sollte nun der Vets-Service und der Customer-Service ähnliche Performance zeigen (ggf. ist der Vets-Service schneller, weil er i.d.R. weniger Daten laden muss).
 
 ## Anleitung für Studierende
-#### Lokales Start Up
+#### Ausführung lokal
 - Startet die Applikation über Maven oder mit docker compose.
 - Achtung für MAC User mit ARM-Chip: Die normalen Docker Images funktionieren nicht gut. Führt stattdessen folgendes aus: 
   ```
@@ -47,9 +51,6 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last so
 - Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt (erst im Szenario):
    - für VetsLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.VetsLoadTest`
    - für CustomersLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.CustomersLoadTest`
-
-#### Szenario: 
-- Startet die Applikation nach Anleitung.
 - Betrachtet die Lasttests `CustomersLoadTest` und `VetsLoadTest` und die Schnittstellen, die darin unter Last gestellt werden.
 - Führt nun die Lasttests durch: 
    - Beginnt mit dem `CustomersLoadTest`:
@@ -57,3 +58,11 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last so
      - Führt den Test anschließend mit unterschiedlichen Useranzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese. Führt einen Test mit der gleichen Userzahl am besten mehrfach aus, bis die mean response time sich eingependelt hat.
    - Führt nun den `VetsLoadTest` mit den gleichen Userzahlen aus. Vergesst auch hier nicht das Aufwärmen und mehrfache Ausführen.
    - Betrachtet die Ergebnisse für die steigenden Userzahlen. Sind Unterschiede in der Performance der unter Last gestellten Services zu erkennen? 
+
+Hinweis: Die Userzahlen sind im lokalen Ausführen abhängig von der Hardware. 
+
+#### Ausführung auf der VM
+- Erstelle die Tunnel wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/_edit) erklärt.
+- Öffne das Testing Frontend über localhost:8082 im Browser
+- Wähle Im Frontend das ... Szenario und führe ... aus mit folgenden Zahlen:
+  - ... 
