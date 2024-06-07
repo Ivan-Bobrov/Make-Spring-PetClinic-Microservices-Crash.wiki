@@ -100,8 +100,8 @@ ssh -L 8080:localhost:8080 otto@141.22.10.81
 
 
 ```
-ssh -L 8082:localhost:8082 infw...@usershell.informatik.haw-hamburg.de
-ssh -L 8082:localhost:8082 otto@141.22.10.83
+ssh -L 8082:localhost:8082 -L 8081:localhost:8081 infw...@usershell.informatik.haw-hamburg.de
+ssh -L 8082:localhost:8082 -L 8081:localhost:8081 otto@141.22.10.83
 ```
 
 ### Info
