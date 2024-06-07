@@ -13,6 +13,11 @@ server:
     threads:
       max: 1
 ```
+- Im Deployment auf der VM wird darüber hinaus dem VisitsService über das docker-compose.vm2.yml File weniger Hardware Ressourcen zugeteilt. Dies müsste für andere Hardware ggf. angepasst werden, um das gewünschte Verhalten zu erzeugen.
+```﻿
+... TODO 
+```
+
 
 **Zu beobachtendes Verhalten:** 
 
@@ -28,10 +33,10 @@ Achtung:
 
 ## Anleitung für Dozenten (Behoben)
 
-Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last sollten alle Daten des Besitzers inkl. Visits seiner Haustiere geladen werden (auch wenn das unter Last ggf. einen Moment dauert).
+Die ursprüngliche Threadanzahl wird wiederhergestellt und die Services erhalten gleiche Hardware Ressourcen im Deployment. Unter steigender Last sollten alle Daten des Besitzers inkl. Visits seiner Haustiere geladen werden (auch wenn das unter Last ggf. einen Moment dauert).
 
 ## Anleitung für Studierende
-#### Lokales Start Up
+#### Ausführung lokal
 - Startet die Applikation über Maven oder mit docker compose.
 - Achtung für MAC User mit ARM-Chip: Die normalen Docker Images funktionieren nicht gut. Führt stattdessen folgendes aus: 
   ```
@@ -40,11 +45,14 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt. Unter steigender Last so
   ```
 - Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt (erst im Szenario): \
   `mvn gatling:test '-Dgatling.simulationClass=lastTesting.OwnerInformationLoadTest`
-
-#### Szenario: 
-- Startet die Applikation nach Anleitung.
 - Betrachtet den Lasttest `OwnerInformationLoadTest` und die Schnittstellen, die darin unter Last gestellt werden.
 - Führt nun das Lasttesten durch: 
    - Führt den Lastest mit unterschiedlichen Userzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese.
    - Während der Lasttest läuft, versucht auf der Website die Owner Informationen von "Jean Coleman" zu laden.
    - Tipp: Jean Coleman sollte 2 Haustiere haben, die jeweils 2 Visits haben. Steigert die Userzahlen solange, bis ihr seltsames Verhalten beobachten könnt (ggf. muss der  Cache zwischendurch gelöscht werden).
+
+#### Ausführung auf der VM
+- Erstelle die Tunnel wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/_edit) erklärt.
+- Öffne das Testing Frontend über localhost:8082 im Browser
+- Wähle Im Frontend das ... Szenario und führe ... aus mit folgenden Zahlen:
+  - ... 
