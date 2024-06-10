@@ -4,9 +4,13 @@ Die Services werden wie folgt auf VMs aufgeteilt:
 
 ![VM Graph](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/assets/126874219/63ec440e-0004-491b-96e1-0a1e9b713109)
 
-Damit diese Aufteilung gelingt, mussten einige Konfigurationen veränddert werden (siehe Branch "vm" im [Config-Repo](https://github.com/Lon3035/make-spring-petclinic-microservices-config-crash)).
+### Starten
+Für die Aufteilung wurden docker-compose files angelegt, die auf den jeweiligen VMs zum Starten verwendet werden können:
+- VM1: ``sudo docker-compose -f docker-compose.vm1.yml up``
+- VM2: ``sudo docker-compose -f docker-compose.vm2.yml up``
 
-Für ein Deployment auf andere VMs müssten folgende Konfigurationen erneut angepasst werden:
+### Config
+Damit diese Aufteilung gelingt, mussten einige Konfigurationen verändert werden (siehe Branch "vm" im [Config-Repo](https://github.com/Lon3035/make-spring-petclinic-microservices-config-crash)). Für ein Deployment auf andere VMs müssten folgende Konfigurationen erneut angepasst werden:
 - Adresse des Eureka Discovery Servers für alle Services im Config-Repo:
 ```
 eureka:
