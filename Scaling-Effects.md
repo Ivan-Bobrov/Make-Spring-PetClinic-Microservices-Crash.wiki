@@ -39,6 +39,7 @@ Achtung:
 - Zeigen beide Services ähnlich schlechte Performance, dann ist die Userzahl so hoch, dass der Gateway oder die Hardware, nicht die Services, überlastet sind. 
 - Die Ergebnisse der Lasttests können, je nachdem wo sie ausgeführt werden, unterschiedliche Ergebnisse liefern und wegen anderer Faktoren ab und zu nicht das erwartete Verhalten zeigen (Netzwerk etc.)
 - Die Userzahlen müssen manuell gewählt werden, abhängig von der Hardware.
+- Wenn gleichzeitig mehrere Lasttest ausgeführt werden, kann es zu verzerrten Ergebnissen führen.
 - Dieser Test spricht dieselben Schnittstellen an wie Unbounded Resultset.
 
 
@@ -70,5 +71,13 @@ Hinweis: Die Userzahlen sind im lokalen Ausführen abhängig von der Hardware.
 #### Ausführung auf der VM
 - Erstelle die Tunnel wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/_edit) erklärt.
 - Öffne das Testing Frontend über localhost:8082 im Browser
-- Wähle Im Frontend das ... Szenario und führe ... aus mit folgenden Zahlen:
-  - ... 
+- Wähle Im Frontend das Szenario mit flexiblen Parametern aus und führt zwei verschiedene Tests durch:
+  - 1: CustomersService
+    - user: 20
+    - duration: 30
+    - Führt diesen Test einmal zum Aufwärmen aus. Dann wiederholt den Test mit den gleichen Parametern oder schraubt die Userzahl noch etwas hoch.
+  - 2: VetsService
+    - user: 20
+    - duration: 30
+    - Führt diesen Test einmal zum Aufwärmen aus. Dann wiederholt den Test mit den gleichen Parametern oder schraubt die Userzahl noch etwas hoch.
+- Vergleicht die mean response time der beiden Services. Fällt etwas auf?
