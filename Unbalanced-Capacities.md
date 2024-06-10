@@ -15,7 +15,13 @@ server:
 ```
 - Im Deployment auf der VM wird darüber hinaus dem VisitsService über das docker-compose.vm2.yml File weniger Hardware Ressourcen zugeteilt. Dies müsste für andere Hardware ggf. angepasst werden, um das gewünschte Verhalten zu erzeugen.
 ```﻿
-... TODO 
+ visits-service:
+   ...
+   deploy:
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 512M 
 ```
 
 
