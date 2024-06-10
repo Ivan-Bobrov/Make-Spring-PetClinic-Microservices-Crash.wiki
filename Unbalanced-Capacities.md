@@ -60,5 +60,8 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt und die Services erhalten
 #### Ausführung auf der VM
 - Erstelle die Tunnel wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/_edit) erklärt.
 - Öffne das Testing Frontend über localhost:8082 im Browser
-- Wähle Im Frontend das ... Szenario und führe ... aus mit folgenden Zahlen:
-  - ... 
+- Wähle Im Frontend das Szenario mit flexiblen Parametern aus und führt einen Test durch:
+  - Service: Owners-Information
+  - user: 20
+  - duration: 30
+- Gehe, während der Test läuft, auf das Petclinic Frontend. Versucht auf der Website die Owner Informationen von "Jean Coleman" zu laden. Jean Coleman sollte 2 Haustiere haben, die jeweils 2 Visits haben. 
