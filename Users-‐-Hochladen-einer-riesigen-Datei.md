@@ -1,6 +1,6 @@
 ## Beschreibung des Antipatterns
 
-Die Größe einer Datei ist für das Hochladen unbegrenzt. Das Hochladen einer zu großen Datei führt dazu, dass die Service zu sehr belastet wird und nicht mehr reagieren kann.
+Die Größe einer Datei ist für das Hochladen unbegrenzt. Das Hochladen einer zu großen Datei führt dazu, dass der Service zu sehr belastet wird und nicht mehr reagieren kann.
 
 ## Anleitung für Dozenten (Vorhanden)
 
