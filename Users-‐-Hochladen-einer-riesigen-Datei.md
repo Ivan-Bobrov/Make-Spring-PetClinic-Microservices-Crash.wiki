@@ -33,8 +33,8 @@ Die Größe einer Datei ist für das Hochladen unbegrenzt. Das Hochladen einer z
     2. DiscoveryServerApplication starten
     3. Alle anderen Services starten
 4. Im Browser localhost:8080 eingeben
-5. Click oben auf Owners -> All (Es soll eine Liste an Tierbesitzern angezeigt werden. Falls nicht, warte ein wenig und erfrische die Seite)
-6. Click auf einen beliebigen Besitzer
-7. Suche oder erstelle eine Datei, die größer als X MB groß ist
+5. Click oben auf Owners -> All (Es soll eine Liste an Tierbesitzern angezeigt werden. Falls nicht, warte ein wenig und refreshe die Seite)
+6. Click auf einen beliebigen Besitzer (Owner)
+7. Suche oder erstelle eine Datei, die größer als 1 GB groß ist (Hierfür empfehlen sich .exe Dateien und Videos)
 8. Click unten rechts auf Add File und wähle die große Datei aus
-9. Beobachte das Verhalten der Webseite in DevTools und das Verhalten des Servers in Intellij
+9. Beobachte das Verhalten der Webseite in DevTools und das Verhalten des Servers in Intellij Tipp: Manchmal tritt ein richtiger Effekt erst auf, wenn man mehrfach auf den "Add File"-Button geklickt hat. 
