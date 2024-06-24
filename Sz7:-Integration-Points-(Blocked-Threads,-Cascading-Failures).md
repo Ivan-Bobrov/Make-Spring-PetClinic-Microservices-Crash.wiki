@@ -1,4 +1,4 @@
-# Integration Points (Blocked Threads, Cascading Failures)
+# Integration Points (Blocked Threads)
 Jeder Integration Point, sei es Socket, Prozess oder REST-API-Aufruf, stellt ein Stabilitätsrisiko da, denn er kann und wird irgendwann hängen. Das System muss also immer auf das Scheitern von Integration Points angemessen reagieren, sonst kann es zu Blocked Threads, Cascading Failure oder ähnliches kommen.
 
 ## Anleitung für Dozenten (Vorhanden)
@@ -16,7 +16,7 @@ Der API Gateway erhält dafür eine neue Aggregat-Methode, die für einen Kurs z
             );
 }
 ```
-Diese Methode hat aber ein Problem: Ist der VetsService noch bei Eureka als erreichbar registriert, wird für immer auf eine Antwort des VetsService gewartet. Steht dieser also unter starker Last, blockiert auch der Gateway und das Frontend erhält keine Antwort (Blocked Threads). Ist der VetsService down, wird der Fehler nicht gefangen und ans Frontend weitergegeben (Cascading Failures). 
+Diese Methode hat aber ein Problem: Ist der VetsService noch bei Eureka als erreichbar registriert, wird für immer auf eine Antwort des VetsService gewartet. Steht dieser also unter starker Last, blockiert auch der Gateway und das Frontend erhält keine Antwort (Blocked Threads). 
 
 Achtung: 
 - Die Ergebnisse der Lasttests können, je nachdem wo sie ausgeführt werden, unterschiedliche Ergebnisse liefern und wegen anderer Faktoren ab und zu nicht das erwartete Verhalten zeigen (Netzwerk etc.)
@@ -55,10 +55,14 @@ private Mono<InstructorDetails> emptyInstructor(Throwable throwable) {
 - Öffne das Petclinic Frontend im Browser und wählt in der Navigationsbar "Courses".
 - Wähle einen beliebigen Kurs aus und betrachte die Anzeige.
 - Wähle nun eine der folgenden Varianten:
-  1. Stellt den VetsService durch Gatling unter Last, sodass er nur noch langsam bis gar nicht anwortet (Die Userzahlen sind abhängig von der Hardware).
-  2. Beende den VetsService oder belaste ihn so sehr, dass er bei Eureka als nicht mehr erreichbar registriert ist.
-  3. Wenn [Sz2](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz2:-Unbalanced-Capacities) und [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) noch nicht gefixt sind, führe einmal das [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) durch.
+  1. Stellt den VetsService durch Gatling unter Last, sodass er nur noch langsam bis gar nicht anwortet (Die Userzahlen sind abhängig von der Hardware). Geht dafür in den Ordner `Make-Spring-PetClinic-Microservices-Crash/WebApp/make-it-crash-be/src/test/java/lastTesting` und führt den Lasttest `VetsLoadTest` aus. 
+  2. Wenn [Sz2](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz2:-Unbalanced-Capacities) und [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) noch nicht gefixt sind, führe einmal das [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) durch.
 - Gehe nun zur Kursübersicht zurück und wählt erneut einen beliebigen Kurs. Gibt es einen Unterschied?
+
+Hinweis: 
+- Die Lasttests startet ihr, indem ihr in der Konsole in den Ordner `/Make-Spring-PetClinic-Microservices-Crash/WebApp/make-it-crash-be` wechselt, und folgenden Befehl ausführt: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.VetsLoadTest`
+- Die Userzahlen sind in der lokalen Ausführung der Lasttests abhängig von der Hardware. 
+
 
 #### Ausführung auf der VM
 - Erstelle die Tunnels wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/) erklärt.
@@ -66,7 +70,6 @@ private Mono<InstructorDetails> emptyInstructor(Throwable throwable) {
 - Öffne das Petclinic Frontend über localhost:8080 im Browser und wähle in der Navigationsbar "Courses".
 - Wähle einen beliebigen Kurs aus und betrachtet die Anzeige.
 - Wähle nun eines der folgenden Varianten:
-  1. Stelle den VetsService im Testing Frontend unter Last, sodass er langsam bis gar nicht mehr antwortet.
-  2. Beende den VetsService oder belaste ihn so sehr, dass er bei Eureka als nicht mehr erreichbar registriert ist.
-  3. Wenn [Sz2](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz2:-Unbalanced-Capacities) und [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) noch nicht gefixt sind, führe einmal das [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) durch.
+  1. Stelle den VetsService im Testing Frontend unter Last, sodass er langsam bis gar nicht mehr antwortet. Öffne dafür das Testing Frontend unter localhost:8082 und wähle das Szenario mit flexiblen Parametern aus: user: 20 und duration: 30
+  2. Wenn [Sz2](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz2:-Unbalanced-Capacities) und [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) noch nicht gefixt sind, führe einmal das [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) durch.
 - Gehe nun zur Kursübersicht zurück und wählt erneut einen beliebigen Kurs. Gibt es einen Unterschied?
