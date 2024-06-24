@@ -14,7 +14,7 @@ Die Größe einer Datei ist für das Hochladen unbegrenzt. Das Hochladen einer z
 
 * `petFiles.controller.js` (api-gateway service):
   * `uploadFile()` überprüft nicht die Datei und sendet diese bedingungslos an den Server
-  * Zeilen 62-71: Ein nach 5 Sekunden erfolgsloses Hochladen einer Datei führt zu einem wiederholtem Versuch des Hochladens. Dadurch wird der Server endlos belastet
+  * Ein nach 5 Sekunden erfolgsloses Hochladen einer Datei führt zu einem wiederholtem Versuch des Hochladens. Dadurch wird der Server endlos belastet
 * `PetResource.java` (customers service):
   * `HandleFileUpload()` überprüft nicht die Datei und versucht diese bedingungslos zu verarbeiten
 * customers service wird wegen der Belastung zu langsam und funktionsunfähig
