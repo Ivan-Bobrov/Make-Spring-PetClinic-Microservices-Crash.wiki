@@ -27,7 +27,7 @@ server:
 
 **Zu beobachtendes Verhalten:** 
 
-Es wird die Aggregat-Methode des API Gateways getestet. Dabei werden zuerst der Customer-, dann der Visits-Service vom API Gateway angesprochen.
+Es wird die Aggregat-Methode `getOwnerDetails` des API Gateways getestet. Dabei werden zuerst der Customer-, dann der Visits-Service vom API Gateway angesprochen.
 Da der Customers-Service durch mehr Threads schneller auf Anfragen reagieren kann, wird der Visits-Service überflutet und kommt nicht hinterher. 
 Der API Gateway enthält einen Circuitbreaker, wodurch es bei Timeout dazu kommt, dass die Daten vom Visits-Service nicht geladen werden, die vom Customer-Service aber schon (Owner Daten und seine Haustiere werden geladen, die Visits der Haustiere aber nicht).
 
@@ -49,13 +49,16 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt und die Services erhalten
   ./mvnw clean install -P buildDocker -Dcontainer.platform="linux/arm64"
   docker compose up
   ```
-- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt (erst im Szenario): \
-  `mvn gatling:test '-Dgatling.simulationClass=lastTesting.OwnerInformationLoadTest`
+- Geht in den Ordner `Make-Spring-PetClinic-Microservices-Crash/WebApp/make-it-crash-be/src/test/java/lastTesting`
 - Betrachtet den Lasttest `OwnerInformationLoadTest` und die Schnittstellen, die darin unter Last gestellt werden.
 - Führt nun das Lasttesten durch: 
    - Führt den Lastest mit unterschiedlichen Userzahlen durch. Beginnt dabei mit einer geringen Userzahl und steigert diese.
    - Während der Lasttest läuft, versucht auf der Website die Owner Informationen von "Jean Coleman" zu laden.
-   - Tipp: Jean Coleman sollte 2 Haustiere haben, die jeweils 2 Visits haben. Steigert die Userzahlen solange, bis ihr seltsames Verhalten beobachten könnt (ggf. muss der  Cache zwischendurch gelöscht werden).
+   - Jean Coleman sollte 2 Haustiere haben, die jeweils 2 Visits haben. Steigert die Userzahlen solange, bis ihr seltsames Verhalten beobachten könnt.
+
+Hinweis: 
+- Die Lasttests startet ihr, indem ihr in der Konsole in den Ordner `/Make-Spring-PetClinic-Microservices-Crash/WebApp/make-it-crash-be` wechselt, und folgenden Befehl ausführt: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.OwnerInformationLoadTest`
+- Die Userzahlen sind in der lokalen Ausführung der Lasttests abhängig von der Hardware. 
 
 #### Ausführung auf der VM
 - Erstelle die Tunnel wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/_edit) erklärt.
