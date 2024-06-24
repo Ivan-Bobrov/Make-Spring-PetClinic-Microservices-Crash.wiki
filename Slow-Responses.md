@@ -104,7 +104,7 @@ public List<Vet> showResourcesVetList() {
 }
 
 ---
----
+
 
 ## Anleitung für Studierende
 
