@@ -82,6 +82,8 @@ public List<Vet> showResourcesVetList() {
 ```
 
 ---
+**** 
+
 
 ## Anleitung für Dozenten (Behoben)
 
@@ -139,3 +141,4 @@ Anleitung für Studierende, wie sie das Antipattern im Projekt identifizieren un
 8. **Beobachte das Verhalten der Webseite und des Servers:**
    - Überwache die Ladezeiten und die Ressourcennutzung der Webseite und des Servers.
    - Überprüfe die Serverlogs in Intellij auf mögliche Warnungen oder Fehler.
+> 1. 
