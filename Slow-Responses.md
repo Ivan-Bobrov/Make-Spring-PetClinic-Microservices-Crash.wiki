@@ -103,7 +103,7 @@ public List<Vet> showResourcesVetList() {
     return vetRepository.findAll(); // Verbesserung durch optimierte Abfragen und Caching
 }
 
-
+---
 ---
 
 ## Anleitung für Studierende
