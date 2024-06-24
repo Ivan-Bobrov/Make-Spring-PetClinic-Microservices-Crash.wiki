@@ -79,10 +79,8 @@ public List<Vet> showResourcesVetList() {
 ```
 
 
-```
 
----
-**** 
+
 
 
 ## Anleitung für Dozenten (Behoben)
@@ -104,7 +102,7 @@ public List<Vet> showResourcesVetList() {
     System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
     return vetRepository.findAll(); // Verbesserung durch optimierte Abfragen und Caching
 }
-
+```
 ---
 
 
