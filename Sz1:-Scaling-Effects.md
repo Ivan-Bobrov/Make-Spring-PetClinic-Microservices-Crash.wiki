@@ -55,9 +55,7 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt und beide Services erhalt
   ./mvnw clean install -P buildDocker -Dcontainer.platform="linux/arm64"
   docker compose up
   ```
-- Die Lasttests startet ihr, indem ihr in der Konsole in das Modul load-testing wechselt, und folgenden Befehl ausführt (erst im Szenario):
-   - für VetsLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.VetsLoadTest`
-   - für CustomersLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.CustomersLoadTest`
+- Geht in den Ordner `Make-Spring-PetClinic-Microservices-Crash/WebApp/make-it-crash-be/src/test/java/lastTesting`
 - Betrachtet die Lasttests `CustomersLoadTest` und `VetsLoadTest` und die Schnittstellen, die darin unter Last gestellt werden.
 - Führt nun die Lasttests durch: 
    - Beginnt mit dem `CustomersLoadTest`:
@@ -66,7 +64,11 @@ Die ursprüngliche Threadanzahl wird wiederhergestellt und beide Services erhalt
    - Führt nun den `VetsLoadTest` mit den gleichen Userzahlen aus. Vergesst auch hier nicht das Aufwärmen und mehrfache Ausführen.
    - Betrachtet die Ergebnisse für die steigenden Userzahlen. Sind Unterschiede in der Performance der unter Last gestellten Services zu erkennen? 
 
-Hinweis: Die Userzahlen sind im lokalen Ausführen abhängig von der Hardware. 
+Hinweis: 
+- Die Lasttests startet ihr, indem ihr in der Konsole in den Ordner `/Make-Spring-PetClinic-Microservices-Crash/WebApp/make-it-crash-be` wechselt, und folgenden Befehl ausführt:
+   - für VetsLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.VetsLoadTest`
+   - für CustomersLoadTest: `mvn gatling:test '-Dgatling.simulationClass=lastTesting.CustomersLoadTest`
+- Die Userzahlen sind in der lokalen Ausführung der Lasttests abhängig von der Hardware. 
 
 #### Ausführung auf der VM
 - Erstelle die Tunnel wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/_edit) erklärt.
