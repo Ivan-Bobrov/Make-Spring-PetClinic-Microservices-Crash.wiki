@@ -155,17 +155,21 @@ Anleitung für Studierende, wie sie das Antipattern im Projekt identifizieren un
 4. **Click oben auf Vets -> All:**
    - Es sollte eine Liste von Tierärzten angezeigt werden.
 
-5. **Click auf einen beliebigen Tierarzt:**
-   - Wähle einen Tierarzt aus der Liste.
 
-6. **Erfasse die Ladezeit und die Ressourcennutzung:**
+5. **Erfasse die Ladezeit und die Ressourcennutzung:**
    - Beobachte, wie lange es dauert, bis die Seite vollständig geladen ist.
    - Öffne die DevTools im Browser (F12 oder Rechtsklick -> Untersuchen) und überwache die Netzwerkaktivität.
 
-7. **Simuliere eine große Datenmenge:**
+6. **Simuliere eine große Datenmenge:**
    - Erhöhe die Anzahl der Tierärzte in der Datenbank, um die Liste zu vergrößern. Dies kann durch Hinzufügen von Dummy-Daten geschehen.
 
-8. **Beobachte das Verhalten der Webseite und des Servers:**
+7. **Beobachte das Verhalten der Webseite und des Servers:**
    - Überwache die Ladezeiten und die Ressourcennutzung der Webseite und des Servers.
    - Überprüfe die Serverlogs in Intellij auf mögliche Warnungen oder Fehler.
-> 1. 
+
+8. **Caching überprüfen:**
+   - Lade die Seite mit der Liste der Tierärzte mehrmals neu und beobachte, ob sich die Ladezeit verbessert.
+   - Überprüfe die Konsole und die Logs auf Hinweise darauf, dass Daten aus dem Cache geladen werden.
+   - Achte auf den HTTP-Statuscode und die Größe der geladenen Daten in den DevTools, um sicherzustellen, dass der Cache verwendet wird.
+   - Überprüfe die Konsolenausgabe, um zu sehen, ob der Text "Fetching vets from the database..." bei jedem Laden der Seite ausgegeben wird. Wenn der 
+     Text nicht immer angezeigt wird, bedeutet dies, dass der Cache erfolgreich verwendet wird.
