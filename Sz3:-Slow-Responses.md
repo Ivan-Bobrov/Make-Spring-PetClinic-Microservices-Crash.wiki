@@ -85,24 +85,53 @@ public List<Vet> showResourcesVetList() {
 
 ## Anleitung für Dozenten (Behoben)
 
-*Beschreibung dessen, wie das Antipattern behoben wurde und die Musterlösung implementiert wurde:*
+### Beschreibung dessen, wie das Antipattern behoben wurde und die Musterlösung implementiert wurde:
 
 Um das Problem der langsamen Antworten zu beheben, wurden mehrere Maßnahmen ergriffen:
 
-1. **Optimierung der Datenbankabfragen**: Die Datenbankabfragen wurden optimiert, um die Abfragezeiten zu verkürzen.
-2. **Caching**: Ein Caching-Mechanismus wurde implementiert, um häufige Anfragen schneller zu beantworten.
-3. **Lasttests**: Die Anwendung wurde mittels Gatling auf ihre Leistung unter Last überprüft und die entsprechenden Optimierungen vorgenommen.
+1. **Hinzufügen von @EnableCaching:** Die Annotation `@EnableCaching` wurde in der `VetsServiceApplication`-Klasse hinzugefügt, um das Caching zu aktivieren.
 
-Fix im `VetResource`-Controller:
+    ```java
+    @EnableDiscoveryClient
+    @SpringBootApplication
+    @EnableConfigurationProperties(VetsProperties.class)
+    @EnableCaching
+    public class VetsServiceApplication {
+    
+        public static void main(String[] args) {
+            SpringApplication.run(VetsServiceApplication.class, args);
+        }
+    }
+    ```
 
-```java
-@GetMapping
-@Cacheable("vets")
-public List<Vet> showResourcesVetList() {
-    System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-    return vetRepository.findAll(); // Verbesserung durch optimierte Abfragen und Caching
-}
-```
+2. **Konfigurieren des Cache-Managers:** Die Methode `cacheManager` in der `CacheConfig`-Klasse wurde angepasst, um einen Cache-Manager mit spezifischen Einstellungen zu erstellen.
+
+    ```java
+    @Bean
+    public CacheManager cacheManager() {
+        CaffeineCacheManager cacheManager = new CaffeineCacheManager();
+        cacheManager.setCaffeine(Caffeine.newBuilder()
+            .expireAfterWrite(30, TimeUnit.MINUTES)
+            .maximumSize(1000));
+        return cacheManager;
+    }
+    ```
+
+3. **Hinzufügen der @Cacheable-Annotation:** Die Annotation `@Cacheable("vets")` wurde in der `VetResource`-Klasse hinzugefügt, um das Caching für die Liste der Tierärzte zu aktivieren.
+
+4. **Fix im VetResource-Controller:**
+
+    ```java
+    @GetMapping
+    @Cacheable("vets")
+    public List<Vet> showResourcesVetList() {
+        System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+        return vetRepository.findAll(); // Verbesserung durch optimierte Abfragen und Caching
+    }
+    ```
+
+Durch diese Maßnahmen wurden die Antwortzeiten signifikant verbessert, indem häufig angefragte Daten im Cache gespeichert und wiederverwendet werden, anstatt sie jedes Mal erneut aus der Datenbank abzurufen.
+
 ---
 
 
