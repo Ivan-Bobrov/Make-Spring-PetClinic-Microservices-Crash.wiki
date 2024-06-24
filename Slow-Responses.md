@@ -78,24 +78,7 @@ public List<Vet> showResourcesVetList() {
 }
 ```
 
-Ein Gatling-Skript wurde hinzugefügt, um die Lasttests durchzuführen und die langsamen Antwortzeiten der Anwendung unter hoher Last zu verdeutlichen:
 
-```java
-public class FrontendUsageSimulation extends Simulation {
-    HttpProtocolBuilder httpProtocol = http.baseUrl("http://localhost:8080")
-        .acceptHeader("application/json")
-        .contentTypeHeader("application/json");
-
-    ScenarioBuilder frontendUsageScenario = scenario("Frontend Usage")
-        .exec(http("Request 1").get("/"))
-        .pause(1, 3); // Pause von 1 bis 3 Sekunden nach jeder Anfrage
-
-    {
-        setUp(
-            frontendUsageScenario.injectOpen(constantUsersPerSec(200).during(30))
-        ).protocols(httpProtocol);
-    }
-}
 ```
 
 ---
