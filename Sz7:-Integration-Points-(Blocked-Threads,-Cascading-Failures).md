@@ -57,16 +57,16 @@ private Mono<InstructorDetails> emptyInstructor(Throwable throwable) {
 - Wähle nun eine der folgenden Varianten:
   1. Stellt den VetsService durch Gatling unter Last, sodass er nur noch langsam bis gar nicht anwortet (Die Userzahlen sind abhängig von der Hardware).
   2. Beende den VetsService oder belaste ihn so sehr, dass er bei Eureka als nicht mehr erreichbar registriert ist.
-  3. Wenn Unbalanced Capacities und Users-2 noch nicht gefixt sind, führt einmal das Szenario zu Users-2 durch.
+  3. Wenn [Sz2](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz2:-Unbalanced-Capacities) und [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) noch nicht gefixt sind, führe einmal das [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) durch.
 - Gehe nun zur Kursübersicht zurück und wählt erneut einen beliebigen Kurs. Gibt es einen Unterschied?
 
 #### Ausführung auf der VM
-- Erstelle die Tunnels wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/_edit) erklärt.
+- Erstelle die Tunnels wie in [Vms](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs/) erklärt.
 - Öffne das Testing Frontend über localhost:8082 im Browser
 - Öffne das Petclinic Frontend über localhost:8080 im Browser und wähle in der Navigationsbar "Courses".
 - Wähle einen beliebigen Kurs aus und betrachtet die Anzeige.
 - Wähle nun eines der folgenden Varianten:
   1. Stelle den VetsService im Testing Frontend unter Last, sodass er langsam bis gar nicht mehr antwortet.
   2. Beende den VetsService oder belaste ihn so sehr, dass er bei Eureka als nicht mehr erreichbar registriert ist.
-  3. Wenn Unbalanced Capacities und Users-2 noch nicht gefixt ist, führe einmal das Szenario zu Users-2 durch.
+  3. Wenn [Sz2](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz2:-Unbalanced-Capacities) und [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) noch nicht gefixt sind, führe einmal das [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) durch.
 - Gehe nun zur Kursübersicht zurück und wählt erneut einen beliebigen Kurs. Gibt es einen Unterschied?
