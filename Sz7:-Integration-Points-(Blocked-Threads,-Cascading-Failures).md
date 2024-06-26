@@ -57,7 +57,7 @@ private Mono<InstructorDetails> emptyInstructor(Throwable throwable) {
 - Wähle nun eine der folgenden Varianten:
   1. Stellt den VetsService durch Gatling unter Last, sodass er nur noch langsam bis gar nicht anwortet (Die Userzahlen sind abhängig von der Hardware). Geht dafür in den Ordner `Make-Spring-PetClinic-Microservices-Crash/WebApp/make-it-crash-be/src/test/java/lastTesting` und führt den Lasttest `VetsLoadTest` aus. 
   2. Wenn [Sz2](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz2:-Unbalanced-Capacities) und [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) noch nicht gefixt sind, führe einmal das [Sz6](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/Sz6:-Users-%E2%80%90-Infinite-Loop) durch.
-  3. Simuliert erhöhte Latenz mit Hilfe von Chaos Monkey, indem ihr folgendes Skript im Terminal (im Projektordner) ausführt: ```./scripts/chaos/call_chaos.sh vets attacks_enable_latency watcher_enable_restcontroller```
+  3. Simuliert langsame Antwortzeiten des VetsService mit Hilfe von Chaos Monkey, indem ihr folgendes Skript im Terminal (im Projektordner) ausführt: ```./scripts/chaos/call_chaos.sh vets attacks_enable_latency watcher_enable_restcontroller```
 
 - Gehe nun zur Kursübersicht zurück und wählt erneut einen beliebigen Kurs. Gibt es einen Unterschied?
 
