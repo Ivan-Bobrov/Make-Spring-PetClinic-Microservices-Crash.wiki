@@ -22,6 +22,8 @@ Im Frontend:
 * Gibt es einen Zyklus, welcher entsteht, wenn alle Vets im Zyklus unavailable sind, dann wird früher abgebrochen und kein Vet returned
 * Das Frontend verarbeitet die Fehlende Rückgabe, indem es eine Nachricht anzeigt, dass der Vet nicht verfügbar ist
 
+Anmerkung: Da es bei dem Szenario dazu kommen kann, dass alle zugeordneten Threads mit dem durchlaufen der Endlosschleife beschäftigt sind, wird es erforderlich sein, die Services auf der VM neu zu starten. Möglicherweise werden sich die Studenten diesbezüglich an Sie wenden.
+
 ## Anleitung für Studierende
 
 (empfohlene IDE: Intellij)
@@ -42,3 +44,4 @@ Im Frontend:
 8. Wähle einen Vet, der im Zyklus ist und click auf "add new visit"
 9. Beobachte Verhalten
  
+Anmerkung: Falls zwischendurch die Services nicht mehr reagieren, könnte es notwendig sein, die Anwendung auf der VM neu zu starten. Wende dich dafür an den Prof.
