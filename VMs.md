@@ -4,6 +4,39 @@ Die Services werden wie folgt auf VMs aufgeteilt:
 
 ![VM Graph](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/assets/126874219/63ec440e-0004-491b-96e1-0a1e9b713109)
 
+## VMs aufsetzen
+Für das Deployment des Projektes werden 3 VMs benötigt. Die Aufteilung erfolgt wie oben bereits gezeichent.
+
+### Instalation
+Benötigt wird auf allen VMs:
+- Docker (>24.0.5)
+- Docker-Compose (>1.29.2)
+
+Auf VM3:
+- Java (>18)
+
+### Deployment
+
+#### Für VM1 & VM2
+
+1. Das Repository muss via Git auf die VM geklont werden.
+2. Navigiere in das Hauptverzeichnis
+3. Starte die Container mittels:
+VM1:
+`Docker-Compose up -f docker-compose.vm1.yml`
+VM2:
+`Docker-Compose up -f docker-compose.vm2.yml`
+4. Überprüfe ob das Gateway antwortet über curl http://localhost:8080
+5. Erstelle einen Tunnel um das Gateway über deinen Browser aufrufen zu können, siehe [Tunnel Aufbau](#aufbau-eines-tunnels)
+
+Die Hauptanwendung läuft nun.
+
+#### Für VM3 (Die Testing Umgebung)
+
+1. Das Repository muss via Git auf die VM geklont werden.
+2. Navigiere im Hauptverzeichnis in Webapp (./webapp)
+3. 
+
 ### Starten
 Für die Aufteilung wurden docker-compose files angelegt, die auf den jeweiligen VMs zum Starten verwendet werden können:
 - VM1: ``sudo docker-compose -f docker-compose.vm1.yml up``
