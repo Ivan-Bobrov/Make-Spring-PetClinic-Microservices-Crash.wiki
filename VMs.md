@@ -109,7 +109,7 @@ Um auf der Lokalen Maschine auf die Services und insbesondere über den Browser 
 
 1. SSH Tunnel von Client zu Usershell
 
-      `ssh -L [USERSHELL_SERVICE_PORT]:localhost:[LOCAL_PORT_MAPPING] infwnp794@usershell.informatik.haw-hamburg.de`
+      `ssh -L [USERSHELL_SERVICE_PORT]:localhost:[LOCAL_PORT_MAPPING] inf[W_KENNUNG]@usershell.informatik.haw-hamburg.de`
 
       **USERSHELL_SERVICE_PORT**: Port des Service der auf der Usershell läuft.
 
@@ -129,7 +129,7 @@ Um auf der Lokalen Maschine auf die Services und insbesondere über den Browser 
 Um das Frontend der Petclinic zu tunneln, müssen die folgenden Befehle eingegeben werden, sodass das Frontend dann unter `localhost:8080` erreichbar ist. 
 
 ```
-ssh -L 8080:localhost:8080 infw...@usershell.informatik.haw-hamburg.de
+ssh -L 8080:localhost:8080 inf[W_KENNUNG]@usershell.informatik.haw-hamburg.de
 ssh -L 8080:localhost:8080 otto@141.22.10.81
 ```
 
@@ -137,13 +137,13 @@ ssh -L 8080:localhost:8080 otto@141.22.10.81
 
 
 ```
-ssh -L 8082:localhost:8082 -L 8081:localhost:8081 infw...@usershell.informatik.haw-hamburg.de
+ssh -L 8082:localhost:8082 -L 8081:localhost:8081 inf[W_KENNUNG]@usershell.informatik.haw-hamburg.de
 ssh -L 8082:localhost:8082 -L 8081:localhost:8081 otto@141.22.10.83
 ```
 
 ### Info
 
-_Die -L flag des ssh Befehls kann beliebig oft gesetzt werden, damit können mehrere Ports gleichzeigig weitergeleitet werden._
+_Die -L flag des ssh Befehls kann beliebig oft gesetzt werden, damit können mehrere Ports gleichzeitig weitergeleitet werden._
 
 **Wird das Terminal geschlossen in dem der Tunnel aufgebaut ist, schließt sich dieser und die Portweiterleitung wird beendet.**
 
