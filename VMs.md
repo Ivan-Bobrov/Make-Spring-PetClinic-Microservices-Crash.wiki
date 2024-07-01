@@ -17,14 +17,12 @@ Benötigt wird auf allen VMs:
 1. Das Repository muss via Git auf die VM geklont werden.
 2. Navigiere in das Hauptverzeichnis
 3. Starte die Container mittels:
-VM1:
-`Docker-Compose up -f docker-compose.vm1.yml`
-VM2:
-`Docker-Compose up -f docker-compose.vm2.yml`
-VM3:
-`Docker-Compose up -f ./WebApp/docker-compose.yml`
-4. Überprüfe ob das Gateway antwortet über curl http://localhost:8080
-5. Erstelle einen Tunnel um das Gateway über deinen Browser aufrufen zu können, siehe [Tunnel Aufbau](#aufbau-eines-tunnels)
+- VM1:`Docker-Compose up -f docker-compose.vm1.yml`
+- VM2:`Docker-Compose up -f docker-compose.vm2.yml`
+- VM3:`Docker-Compose up -f ./WebApp/docker-compose.yml`
+4. Überprüfe ob das Gateway auf VM1 antwortet, über `curl http://localhost:8080`
+5. Überprüfe ob das Testing Frontend auf VM3 antwortet, über `curl http://localhost:8082`
+6. Erstelle Tunnel um das Gateway und Testing Frontend über deinen Browser aufrufen zu können, siehe [Tunnel Aufbau](#aufbau-eines-tunnels)
 
 ### Config
 Damit diese Aufteilung gelingt, mussten einige Konfigurationen verändert werden (siehe Branch "vm" im [Config-Repo](https://github.com/Lon3035/make-spring-petclinic-microservices-config-crash)). Für ein Deployment auf andere VMs müssten folgende Konfigurationen erneut angepasst werden:
@@ -69,7 +67,7 @@ Da die VMs nicht über Web erreichbar gemacht werden können, muss der Zugriff �
 
       `ssh otto@[IP_ADRESSE]`
 
-      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs#vm-adressen))
+      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](#adressen))
 
 ### Aufbau eines Tunnels
 Um auf der Lokalen Maschine auf die Services und insbesondere über den Browser auf das Frontend zugreifen zu können, müssen über SSH Ports weitergeleitet werden. 
@@ -90,7 +88,7 @@ Um auf der Lokalen Maschine auf die Services und insbesondere über den Browser 
 
       **LOCAL_PORT_MAPPING**: Port auf der Usershell, auf den der VM Port gemappt werden soll. Dieser kann mit localhost aufgerufen werden.
 
-      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](https://github.com/Ivan-Bobrov/Make-Spring-PetClinic-Microservices-Crash/wiki/VMs#vm-adressen))
+      **IP_ADRESSE**: Die IP der VM zu der Connected werden soll (Siehe [VM Adressen](#adressen))
 
 ### Aufbau des Tunnels zum Petclinic Frontend
 Um das Frontend der Petclinic zu tunneln, müssen die folgenden Befehle eingegeben werden, sodass das Frontend dann unter `localhost:8080` erreichbar ist. 
