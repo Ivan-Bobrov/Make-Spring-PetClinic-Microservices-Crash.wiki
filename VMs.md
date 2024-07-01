@@ -7,7 +7,7 @@ Die Services werden wie folgt auf VMs aufgeteilt:
 ## VMs aufsetzen
 Für das Deployment des Projektes werden 3 VMs benötigt. Die Aufteilung erfolgt wie oben bereits gezeichent.
 
-### Instalation
+### Installation
 Benötigt wird auf allen VMs:
 - Docker (>24.0.5)
 - Docker-Compose (>1.29.2)
