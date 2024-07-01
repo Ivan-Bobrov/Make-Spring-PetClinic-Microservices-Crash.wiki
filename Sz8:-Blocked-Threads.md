@@ -28,7 +28,6 @@ Wird die Krankenakte gerade bearbeitet, bzw. ist das Lock auf der Krankenakte no
 Als Fix lassen sich mehrere Ansätze verfolgen. Zunächst einmal sollte man davon absehen, den Locking-Mechanismus so wie hier selbst zu implementieren, sondern diese Funktionalität eher an die Repository-Klassen delegieren, die in Spring Annotationen zum Locken einer Ressource bieten:
 ```
 @Lock(LockModeType.PESSIMISTIC_READ)
-@QueryHints({@QueryHint(name = "jakarta.persistence.lock.timeout", value = "3000")})
 public Optional<PetRecord> findByPetId(Long petId);
 ```
 Diese Annotation sorgt dafür, dass eine Exception geworfen wird, wenn auf eine gelockte Entität zugegriffen wird. Diese kann in eine Response verpackt und ans API-Gateway gesendet werden, sodass man Nutzer*innen im Frontend darauf hinweisen kann, dass der Zugriff gerade nicht möglich ist.
@@ -36,7 +35,6 @@ Diese Annotation sorgt dafür, dass eine Exception geworfen wird, wenn auf eine 
 Eine weitere Möglichkeit wäre die Implementierung eines optimistischen Lockings, wobei die Entität nicht direkt gelockt wird, sondern in ihrem momentanen Zustand mit einer Versionsnummer gespeichert wird. Versucht man nun, die Entität in einer weiteren Transaktion zu verändern, werden die Versionsnummern der zu speichernden und der gespeicherten Entität verglichen und wenn sie sich unterscheiden, dann kann die Transaktion nicht durchgeführt werden.
 ```
 @Lock(LockModeType.OPTIMISTIC_FORCE_INCREMENT)
-@QueryHints({@QueryHint(name = "jakarta.persistence.lock.timeout", value = "3000")})
 public Optional<PetRecord> findByPetId(Long petId);
 ```
 
