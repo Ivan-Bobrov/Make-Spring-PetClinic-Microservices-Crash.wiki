@@ -12,12 +12,7 @@ Benötigt wird auf allen VMs:
 - Docker (>24.0.5)
 - Docker-Compose (>1.29.2)
 
-Auf VM3:
-- Java (>18)
-
 ### Deployment
-
-#### Für VM1 & VM2
 
 1. Das Repository muss via Git auf die VM geklont werden.
 2. Navigiere in das Hauptverzeichnis
@@ -26,21 +21,10 @@ VM1:
 `Docker-Compose up -f docker-compose.vm1.yml`
 VM2:
 `Docker-Compose up -f docker-compose.vm2.yml`
+VM3:
+`Docker-Compose up -f ./WebApp/docker-compose.yml`
 4. Überprüfe ob das Gateway antwortet über curl http://localhost:8080
 5. Erstelle einen Tunnel um das Gateway über deinen Browser aufrufen zu können, siehe [Tunnel Aufbau](#aufbau-eines-tunnels)
-
-Die Hauptanwendung läuft nun.
-
-#### Für VM3 (Die Testing Umgebung)
-
-1. Das Repository muss via Git auf die VM geklont werden.
-2. Navigiere im Hauptverzeichnis in Webapp (./webapp)
-3. 
-
-### Starten
-Für die Aufteilung wurden docker-compose files angelegt, die auf den jeweiligen VMs zum Starten verwendet werden können:
-- VM1: ``sudo docker-compose -f docker-compose.vm1.yml up``
-- VM2: ``sudo docker-compose -f docker-compose.vm2.yml up``
 
 ### Config
 Damit diese Aufteilung gelingt, mussten einige Konfigurationen verändert werden (siehe Branch "vm" im [Config-Repo](https://github.com/Lon3035/make-spring-petclinic-microservices-config-crash)). Für ein Deployment auf andere VMs müssten folgende Konfigurationen erneut angepasst werden:
@@ -70,23 +54,6 @@ spring:
         .acceptHeader("application/json")
         .contentTypeHeader("application/json");
 ``` 
-
-
-## VMs
-
-### Adressen
-
-  Maschinenname: [scha-1-hmn.ful.informatik.haw-hamburg.de](http://scha-1-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.81 
-
-  Maschinenname: [scha-2-hmn.ful.informatik.haw-hamburg.de](http://scha-2-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.82 
-
-  Maschinenname: [scha-3-hmn.ful.informatik.haw-hamburg.de](http://scha-3-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.83
-
-### Anmeldedaten
-
-  **Benutzername**: otto
-
-  **Passwort**: ***********
 
 ## Zugrif auf die VMs
 Da die VMs nicht über Web erreichbar gemacht werden können, muss der Zugriff über ssh erfolgen. Dafür muss die HAW Usershell mit 2-Faktor Authentifizierung eingerichtet werden, siehe [Usershell Einrichtung](https://userdoc.informatik.haw-hamburg.de/doku.php?id=ai-labor:usershell_login)
@@ -146,6 +113,25 @@ ssh -L 8082:localhost:8082 -L 8081:localhost:8081 otto@141.22.10.83
 _Die -L flag des ssh Befehls kann beliebig oft gesetzt werden, damit können mehrere Ports gleichzeitig weitergeleitet werden._
 
 **Wird das Terminal geschlossen in dem der Tunnel aufgebaut ist, schließt sich dieser und die Portweiterleitung wird beendet.**
+
+
+
+
+## Akutelle Projekt VMs
+
+### Adressen
+
+  Maschinenname: [scha-1-hmn.ful.informatik.haw-hamburg.de](http://scha-1-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.81 
+
+  Maschinenname: [scha-2-hmn.ful.informatik.haw-hamburg.de](http://scha-2-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.82 
+
+  Maschinenname: [scha-3-hmn.ful.informatik.haw-hamburg.de](http://scha-3-hmn.ful.informatik.haw-hamburg.de/)   IP: 141.22.10.83
+
+### Anmeldedaten
+
+  **Benutzername**: otto
+
+  **Passwort**: ***********
 
 
 
